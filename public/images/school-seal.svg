@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <path id="topArc" d="M 30,120 A 90,90 0 1,1 210,120" />
+    <path id="bottomArc" d="M 212,126 A 92,92 0 1,1 28,126" />
+  </defs>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#0B2E59" stroke-width="4" />
+  <circle cx="120" cy="120" r="104" fill="none" stroke="#0B4EA2" stroke-width="1.5" stroke-dasharray="3,2" />
+  <circle cx="120" cy="120" r="74" fill="none" stroke="#2E7D32" stroke-width="2.5" />
+  <circle cx="120" cy="120" r="68" fill="#F8FBFF" stroke="#0B2E59" stroke-width="1" />
+
+  <text font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0B2E59" letter-spacing="1.4">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">RAGHUVIR INTERNATIONAL SCHOOL</textPath>
+  </text>
+
+  <text font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#2E7D32" letter-spacing="1.2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">NIKOL • NAVA NARODA • AHMEDABAD</textPath>
+  </text>
+
+  <text x="120" y="96" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#0B4EA2" text-anchor="middle">RIS</text>
+  <line x1="76" y1="106" x2="164" y2="106" stroke="#F59E0B" stroke-width="2" />
+  <text x="120" y="124" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0B2E59" text-anchor="middle">ENGLISH MEDIUM</text>
+  <text x="120" y="139" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#2E7D32" text-anchor="middle">NURSERY TO 12TH</text>
+  <text x="120" y="153" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#0B4EA2" text-anchor="middle">GSEB AFFILIATED</text>
+  <text x="120" y="168" font-family="Arial, sans-serif" font-size="11" fill="#F59E0B" text-anchor="middle">★ ★ ★</text>
+</svg>
