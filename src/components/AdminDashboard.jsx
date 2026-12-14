@@ -878,7 +878,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
   ].filter((t) => t.show);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10 space-y-8 print-container">
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-10 space-y-8 print-container min-w-0">
       {toast && (
         <div className="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-[#082447] text-white font-bold shadow-2xl flex items-center gap-2 border-2 border-[#4ADE80]">
           <CheckCircle2 className="w-5 h-5 text-[#4ADE80]" />
@@ -896,6 +896,15 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
             <span className="px-3 py-1 rounded-full bg-emerald-100 text-[#2E7D32] text-xs font-bold">
               Logged in as: {session?.name}
             </span>
+            <span
+              className={`px-3 py-1 rounded-full text-xs font-bold ${
+                summary.storageEngine?.includes('PostgreSQL')
+                  ? 'bg-emerald-50 text-[#1B5E20] border border-emerald-200'
+                  : 'bg-slate-100 text-slate-700 border border-slate-200'
+              }`}
+            >
+              DB: {summary.storageEngine || siteInfo?.storageEngine || 'Local SQLite'}
+            </span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#082447] mt-1.5">
             {isPrincipal ? 'Raghuvir International School Control Center' : `${session?.wing_name} Administration`}
@@ -911,30 +920,30 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 no-print">
-        <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+        <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 min-w-0">
           <div className="text-xs font-bold text-slate-500">{isPrincipal ? 'Total Students' : 'Wing Students'}</div>
           <div className="font-display text-3xl font-bold text-[#082447] mt-1">{summary.totalStudents}</div>
         </div>
-        <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+        <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 min-w-0">
           <div className="text-xs font-bold text-slate-500">{isPrincipal ? 'Academic Wings' : 'Assigned Wing'}</div>
           <div className="font-display text-2xl font-bold text-[#0B4EA2] mt-1 truncate">
             {isPrincipal ? summary.totalWings : session?.wing_name}
           </div>
         </div>
-        <div className="bg-emerald-50 rounded-2xl p-4 shadow-sm border border-emerald-200">
+        <div className="bg-emerald-50 rounded-2xl p-4 shadow-sm border border-emerald-200 min-w-0">
           <div className="text-xs font-bold text-[#2E7D32]">Fees Collected</div>
-          <div className="font-display text-2xl sm:text-3xl font-bold text-[#2E7D32] mt-1">
+          <div className="font-display text-2xl sm:text-3xl font-bold text-[#2E7D32] mt-1 break-words">
             ₹{Number(summary.totalPaid).toLocaleString('en-IN')}
           </div>
         </div>
-        <div className="bg-amber-50 rounded-2xl p-4 shadow-sm border border-amber-200">
+        <div className="bg-amber-50 rounded-2xl p-4 shadow-sm border border-amber-200 min-w-0">
           <div className="text-xs font-bold text-[#B45309]">Fees Pending</div>
-          <div className="font-display text-2xl sm:text-3xl font-bold text-[#B45309] mt-1">
+          <div className="font-display text-2xl sm:text-3xl font-bold text-[#B45309] mt-1 break-words">
             ₹{Number(summary.totalPending).toLocaleString('en-IN')}
           </div>
         </div>
-        <div className="bg-sky-50 rounded-2xl p-4 shadow-sm border border-sky-200">
+        <div className="bg-sky-50 rounded-2xl p-4 shadow-sm border border-sky-200 min-w-0">
           <div className="text-xs font-bold text-[#0B4EA2]">New Enquiries</div>
           <div className="font-display text-3xl font-bold text-[#0B4EA2] mt-1">{summary.newEnquiries}</div>
         </div>
@@ -1050,8 +1059,8 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
       {subTab === 'students' && (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 flex-1">
-              <div className="relative flex-1 min-w-[220px] max-w-md">
+            <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+              <div className="relative flex-1 min-w-0 sm:min-w-[220px] w-full sm:w-auto max-w-md">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   type="text"
@@ -1307,7 +1316,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold"
                 />
               </div>
-              <div className="sm:col-span-3">
+              <div className="sm:col-span-2 lg:col-span-3">
                 <label className="block text-xs font-bold text-slate-600 mb-1">Residential Address *</label>
                 <input
                   type="text"
@@ -1351,7 +1360,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
 
           {/* Student List + Detail Editor */}
           <div className="grid lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-6 bg-white rounded-3xl p-5 shadow-md border border-slate-100 space-y-3 max-h-[700px] overflow-y-auto">
+            <div className="lg:col-span-6 min-w-0 bg-white rounded-3xl p-5 shadow-md border border-slate-100 space-y-3 max-h-[700px] overflow-y-auto">
               <h3 className="font-display text-lg font-bold text-[#082447]">Students ({filteredStudents.length})</h3>
               {filteredStudents.length === 0 ? (
                 <div className="p-6 text-center bg-[#F4F9FE] rounded-2xl border border-sky-100 text-xs font-bold text-slate-600">
@@ -1413,7 +1422,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
             </div>
 
             {/* Right Detail Panel */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 min-w-0">
               {!selectedStudent ? (
                 <div className="bg-white rounded-3xl p-10 shadow-md border border-slate-100 text-center text-slate-500 space-y-2">
                   <BookOpen className="w-10 h-10 mx-auto text-[#0B4EA2]" />
@@ -2106,7 +2115,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
           <div className="grid lg:grid-cols-12 gap-6">
             <form
               onSubmit={handleCreateNotice}
-              className="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3 self-start"
+              className="lg:col-span-5 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3 self-start"
             >
               <h3 className="font-display text-xl font-bold text-[#082447]">Publish Notice / Circular</h3>
               <input
@@ -2158,7 +2167,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
               </button>
             </form>
 
-            <div className="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3">
+            <div className="lg:col-span-7 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3">
               <h3 className="font-display text-xl font-bold text-[#082447]">Active Notices ({noticesList.length})</h3>
               <div className="space-y-2.5 max-h-80 overflow-y-auto">
                 {noticesList.map((n) => (
@@ -2188,7 +2197,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
           <div className="grid lg:grid-cols-12 gap-6">
             <form
               onSubmit={handleUploadGallery}
-              className="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4 self-start"
+              className="lg:col-span-5 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4 self-start"
             >
               <h3 className="font-display text-xl font-bold text-[#082447]">Upload Activity / Event Photo</h3>
               <input
@@ -2258,7 +2267,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
               </button>
             </form>
 
-            <div className="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
+            <div className="lg:col-span-7 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
               <h3 className="font-display text-xl font-bold text-[#082447]">Published Gallery Photos ({galleryItems.length})</h3>
               <div className="grid sm:grid-cols-2 gap-4 max-h-[500px] overflow-y-auto">
                 {galleryItems.map((g) => (
@@ -2295,7 +2304,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
         <div className="grid lg:grid-cols-12 gap-6">
           <form
             onSubmit={handleAddStaff}
-            className="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4 self-start"
+            className="lg:col-span-5 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4 self-start"
           >
             <h3 className="font-display text-xl font-bold text-[#082447]">
               {isPrincipal ? 'Authorize Wing Coordinator / Teacher' : `Authorize Teacher (${session?.wing_name})`}
@@ -2419,7 +2428,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
             </button>
           </form>
 
-          <div className="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
+          <div className="lg:col-span-7 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
             <h3 className="font-display text-xl font-bold text-[#082447]">Authorized Faculty ({staffList.length})</h3>
             <div className="space-y-3">
               {staffList.map((st) => (
@@ -2470,7 +2479,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
       {/* ==================== TAB 7: SCHOOL LEADERSHIP ==================== */}
       {subTab === 'leadership' && isPrincipal && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={handleAddLeadership} className="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3 self-start">
+          <form onSubmit={handleAddLeadership} className="lg:col-span-5 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3 self-start">
             <h3 className="font-display text-xl font-bold text-[#082447]">Add Leadership / Academic Profile</h3>
             <select
               value={newLeader.category}
@@ -2522,7 +2531,7 @@ export default function AdminDashboard({ wings = [], classesList = [], siteInfo,
             </button>
           </form>
 
-          <div className="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
+          <div className="lg:col-span-7 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
             <h3 className="font-display text-xl font-bold text-[#082447]">Current Leadership Profiles</h3>
             <div className="space-y-3">
               {[...(siteInfo?.directors || []), ...(siteInfo?.academics || [])].map((l) => (

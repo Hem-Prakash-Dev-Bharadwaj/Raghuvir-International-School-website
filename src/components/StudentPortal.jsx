@@ -157,12 +157,12 @@ export default function StudentPortal() {
 
       {/* Top Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="flex items-center gap-2 text-sm font-bold text-slate-600">
+        <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-600">
           <span className="px-3 py-1 rounded-full bg-sky-100 text-[#0B4EA2]">Student Profile</span>
           <span>ID: {student.unique_id}</span>
           {student.gr_no && <span className="text-slate-400">• GR No: {student.gr_no}</span>}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={refreshProfile}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 cursor-pointer"
@@ -190,7 +190,7 @@ export default function StudentPortal() {
       {/* Student Profile Header Card */}
       <div className="bg-gradient-to-r from-[#082447] via-[#0B2E59] to-[#0B4EA2] rounded-3xl p-6 sm:p-8 text-white shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-5 min-w-0">
             <div className="w-20 h-20 rounded-3xl bg-white text-[#0B4EA2] flex items-center justify-center font-display text-3xl font-bold shadow-lg shrink-0">
               {student.name
                 .split(' ')
@@ -239,7 +239,7 @@ export default function StudentPortal() {
       {/* Personal & Parent Info + Fee Summary */}
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Personal Info */}
-        <div className="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
+        <div className="lg:col-span-5 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
           <h2 className="font-display text-xl font-bold text-[#082447] flex items-center gap-2">
             <User className="w-5 h-5 text-[#0B4EA2]" /> Student &amp; Parent Details
           </h2>
@@ -283,8 +283,8 @@ export default function StudentPortal() {
         </div>
 
         {/* Fee Status Card */}
-        <div className="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-5">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-7 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-xl font-bold text-[#082447] flex items-center gap-2">
               <IndianRupee className="w-5 h-5 text-[#2E7D32]" /> Fee Status &amp; Payment History
             </h2>
@@ -299,21 +299,21 @@ export default function StudentPortal() {
             )}
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 min-w-0">
               <div className="text-xs font-bold text-slate-500">Total Annual Fee</div>
-              <div className="font-display text-xl sm:text-2xl font-bold text-[#082447] mt-1">
+              <div className="font-display text-xl sm:text-2xl font-bold text-[#082447] mt-1 break-words">
                 ₹{Number(student.total_fee).toLocaleString('en-IN')}
               </div>
             </div>
-            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 min-w-0">
               <div className="text-xs font-bold text-[#2E7D32]">Fees Paid</div>
-              <div className="font-display text-xl sm:text-2xl font-bold text-[#2E7D32] mt-1">
+              <div className="font-display text-xl sm:text-2xl font-bold text-[#2E7D32] mt-1 break-words">
                 ₹{Number(student.paid_fee).toLocaleString('en-IN')}
               </div>
             </div>
             <div
-              className={`p-4 rounded-2xl border ${
+              className={`p-4 rounded-2xl border min-w-0 ${
                 student.pending_fee > 0 ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'
               }`}
             >
@@ -321,7 +321,7 @@ export default function StudentPortal() {
                 Pending Balance
               </div>
               <div
-                className={`font-display text-xl sm:text-2xl font-bold mt-1 ${
+                className={`font-display text-xl sm:text-2xl font-bold mt-1 break-words ${
                   student.pending_fee > 0 ? 'text-[#B45309]' : 'text-[#2E7D32]'
                 }`}
               >

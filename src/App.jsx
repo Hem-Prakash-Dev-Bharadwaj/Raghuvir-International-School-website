@@ -78,10 +78,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F9FE]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F4F9FE]">
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} siteInfo={siteInfo} />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0">
         {activeTab === 'home' && <HomeSection setActiveTab={setActiveTab} siteInfo={siteInfo} />}
         {activeTab === 'academics' && <AcademicsSection setActiveTab={setActiveTab} />}
         {activeTab === 'activities' && <ActivitiesGallerySection wings={siteInfo?.wings || []} />}

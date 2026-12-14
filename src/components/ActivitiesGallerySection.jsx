@@ -105,7 +105,7 @@ export default function ActivitiesGallerySection({ wings = [] }) {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12 space-y-14">
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 space-y-14">
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-[#082447] via-[#0B4EA2] to-[#2E7D32] rounded-3xl p-8 sm:p-10 text-white shadow-xl text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/15 text-[#BAE6FD] text-xs font-extrabold uppercase tracking-wider">

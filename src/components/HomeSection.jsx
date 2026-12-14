@@ -152,13 +152,13 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
           />
         </svg>
 
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+        <div className="max-w-[1400px] mx-auto sm:px-2 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
           {/* Left Hero Column */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 min-w-0 space-y-5">
             {/* Top Official School Logo Card + Metallic Badge */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 shadow-sm border border-sky-200 text-xs sm:text-sm font-extrabold text-[#0B4EA2]">
-                <Sparkles className="w-4 h-4 text-[#F59E0B]" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 shadow-sm border border-sky-200 text-xs sm:text-sm font-extrabold text-[#0B4EA2] max-w-full">
+                <Sparkles className="w-4 h-4 text-[#F59E0B] shrink-0" />
                 <span>GSEB Affiliated • English Medium • Nikol, Ahmedabad</span>
               </div>
 
@@ -174,7 +174,7 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
               <img
                 src="./images/ris-logo.png"
                 alt="Raghuvir International School — Smart Learning | Strong Foundations"
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-auto max-h-12 sm:max-h-14 w-auto max-w-full object-contain"
               />
             </div>
 
@@ -243,9 +243,9 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
           </div>
 
           {/* Right Hero Visual Showcase */}
-          <div className="lg:col-span-5 relative">
+          <div className="lg:col-span-5 min-w-0 relative">
             {/* Floating No.1 Smart School Metallic Seal on Top-Right */}
-            <div className="hidden xl:flex ris-badge-metallic text-white rounded-full w-28 h-28 flex-col items-center justify-center text-center p-2 absolute -top-5 -right-4 z-20 animate-float-gentle">
+            <div className="hidden xl:flex ris-badge-metallic text-white rounded-full w-26 h-26 2xl:w-28 2xl:h-28 flex-col items-center justify-center text-center p-2 absolute -top-4 right-2 2xl:-right-3 z-20 animate-float-gentle">
               <div className="font-display text-2xl font-extrabold leading-none">No.1</div>
               <div className="text-[11px] font-bold leading-tight mt-0.5">Smart School</div>
               <div className="text-[#FBBF24] text-xs tracking-widest mt-0.5">★ ★ ★</div>
@@ -259,18 +259,18 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
                   className="w-full h-72 sm:h-80 object-cover object-top"
                 />
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
-                <div className="bg-sky-50 rounded-2xl p-3 border border-sky-100">
-                  <div className="font-display text-xl sm:text-2xl font-extrabold text-[#0B4EA2]">N – 12th</div>
-                  <div className="text-[11px] font-bold text-slate-600">All Classes</div>
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-2.5 text-center">
+                <div className="bg-sky-50 rounded-2xl p-2 sm:p-3 border border-sky-100 min-w-0">
+                  <div className="font-display text-base sm:text-lg xl:text-2xl font-extrabold text-[#0B4EA2] leading-tight">N – 12th</div>
+                  <div className="text-[10px] sm:text-[11px] font-bold text-slate-600 mt-0.5">All Classes</div>
                 </div>
-                <div className="bg-emerald-50 rounded-2xl p-3 border border-emerald-100">
-                  <div className="font-display text-xl sm:text-2xl font-extrabold text-[#2E7D32]">Sci &amp; Com</div>
-                  <div className="text-[11px] font-bold text-slate-600">Std 11–12 Streams</div>
+                <div className="bg-emerald-50 rounded-2xl p-2 sm:p-3 border border-emerald-100 min-w-0">
+                  <div className="font-display text-base sm:text-lg xl:text-2xl font-extrabold text-[#2E7D32] leading-tight">Sci &amp; Com</div>
+                  <div className="text-[10px] sm:text-[11px] font-bold text-slate-600 mt-0.5">Std 11–12 Streams</div>
                 </div>
-                <div className="bg-slate-100 rounded-2xl p-3 border border-slate-200">
-                  <div className="font-display text-xl sm:text-2xl font-extrabold text-[#0B2E59]">GSEB</div>
-                  <div className="text-[11px] font-bold text-slate-600">English Medium</div>
+                <div className="bg-slate-100 rounded-2xl p-2 sm:p-3 border border-slate-200 min-w-0">
+                  <div className="font-display text-base sm:text-lg xl:text-2xl font-extrabold text-[#0B2E59] leading-tight">GSEB</div>
+                  <div className="text-[10px] sm:text-[11px] font-bold text-slate-600 mt-0.5">English Medium</div>
                 </div>
               </div>
             </div>
@@ -280,7 +280,7 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
 
       {/* ==================== LIVE NOTICE BOARD ==================== */}
       {notices.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4">
+        <section className="max-w-[1400px] mx-auto px-4 sm:px-6">
           <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-md border border-sky-100 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -328,7 +328,7 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
       )}
 
       {/* ==================== 5 ACADEMIC WINGS PROGRESSION (NURSERY TO 12TH) ==================== */}
-      <section className="max-w-7xl mx-auto px-4">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="px-3.5 py-1 rounded-full bg-sky-100 text-[#0B4EA2] text-xs font-extrabold uppercase tracking-wider">
             Complete K–12 Academic Journey
@@ -341,7 +341,7 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5">
           {ACADEMIC_STAGES.map((stage) => (
             <div
               key={stage.name}
@@ -370,7 +370,7 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
       </section>
 
       {/* ==================== SMART CAMPUS VISUAL SHOWCASE ==================== */}
-      <section className="max-w-7xl mx-auto px-4">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="px-3.5 py-1 rounded-full bg-emerald-100 text-[#2E7D32] text-xs font-extrabold uppercase tracking-wider">
             Why Raghuvir International School?
@@ -476,9 +476,9 @@ export default function HomeSection({ setActiveTab, siteInfo }) {
       </section>
 
       {/* ==================== ADMISSIONS & DIGITAL PORTAL CALLOUT ==================== */}
-      <section className="max-w-7xl mx-auto px-4">
-        <div className="bg-gradient-to-r from-[#082447] via-[#0B2E59] to-[#2E7D32] rounded-3xl p-8 sm:p-10 text-white shadow-xl grid md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-8 space-y-4">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6">
+        <div className="bg-gradient-to-r from-[#082447] via-[#0B2E59] to-[#2E7D32] rounded-3xl p-6 sm:p-10 text-white shadow-xl grid md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-8 min-w-0 space-y-4">
             <span className="inline-block px-3.5 py-1 rounded-full bg-white/15 text-[#BAE6FD] text-xs font-extrabold uppercase tracking-wider">
               Admissions Open 2026–27 • Nursery to Class 12
             </span>

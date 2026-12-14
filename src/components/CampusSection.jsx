@@ -73,10 +73,10 @@ export default function CampusSection({ wings = [], onEnquireWing, siteInfo }) {
     siteInfo?.address || 'Nr. Panchvati Park, Gopal Chowk, Thakkarbappa Road, Nikol – Nava Naroda, Ahmedabad, Gujarat - 382350';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12 space-y-14">
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 space-y-14">
       {/* Campus Header Card */}
-      <div className="bg-gradient-to-r from-[#082447] via-[#0B2E59] to-[#0B4EA2] rounded-3xl p-8 sm:p-10 text-white shadow-xl grid lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-7 space-y-4">
+      <div className="bg-gradient-to-r from-[#082447] via-[#0B2E59] to-[#0B4EA2] rounded-3xl p-6 sm:p-10 text-white shadow-xl grid lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-7 min-w-0 space-y-4">
           <span className="px-3.5 py-1 rounded-full bg-white/15 text-[#BAE6FD] text-xs font-extrabold uppercase tracking-wider">
             Nikol – Nava Naroda Campus • Ahmedabad
           </span>
@@ -116,7 +116,7 @@ export default function CampusSection({ wings = [], onEnquireWing, siteInfo }) {
           </div>
         </div>
 
-        <div className="lg:col-span-5 space-y-3">
+        <div className="lg:col-span-5 min-w-0 space-y-3">
           <div className="relative rounded-2xl overflow-hidden border-2 border-white/30 shadow-lg">
             <img
               src="./images/campus-premises.jpg"

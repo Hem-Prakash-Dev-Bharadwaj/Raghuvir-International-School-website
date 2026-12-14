@@ -110,7 +110,7 @@ const DAILY_SCHEDULE = [
 
 export default function AcademicsSection({ setActiveTab }) {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12 space-y-14">
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 space-y-14">
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="px-3.5 py-1 rounded-full bg-sky-100 text-[#0B4EA2] text-xs font-extrabold uppercase tracking-wider">
           GSEB English Medium Curriculum • Nursery to 12th
@@ -224,11 +224,11 @@ export default function AcademicsSection({ setActiveTab }) {
       </section>
 
       {/* Daily Routine */}
-      <div className="bg-white rounded-3xl p-8 shadow-md border border-sky-100">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#082447] text-center mb-8">
           A Typical School Day at RIS
         </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
           {DAILY_SCHEDULE.map((step) => {
             const Icon = step.icon;
             return (

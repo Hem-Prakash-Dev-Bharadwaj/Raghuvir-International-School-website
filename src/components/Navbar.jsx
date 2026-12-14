@@ -45,22 +45,22 @@ export default function Navbar({ activeTab, setActiveTab, siteInfo }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b-4 border-[#0B4EA2] no-print">
+    <header className="sticky top-0 z-50 w-full max-w-full bg-white/95 backdrop-blur-md shadow-md border-b-4 border-[#0B4EA2] no-print">
       {/* Top Official GSEB & Helpline Strip */}
-      <div className="bg-gradient-to-r from-[#082447] via-[#0B2E59] to-[#0B4EA2] text-white text-xs sm:text-sm py-1.5 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 font-semibold">
+      <div className="bg-gradient-to-r from-[#082447] via-[#0B2E59] to-[#0B4EA2] text-white text-[11px] sm:text-xs xl:text-sm py-1.5 px-3 sm:px-5">
+        <div className="max-w-[1580px] mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <div className="flex items-center gap-2 font-semibold min-w-0">
             <Award className="w-4 h-4 text-[#FBBF24] shrink-0" />
-            <span>
+            <span className="leading-snug">
               {siteInfo?.medium || 'English Medium'} • {siteInfo?.grades || 'Nursery to 12th [ Science & Commerce ]'} • GSEB Affiliated
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-4 font-semibold">
-            <a href="tel:+918799239064" className="flex items-center gap-1.5 text-[#BAE6FD] hover:text-white transition-colors">
-              <Phone className="w-3.5 h-3.5 text-[#FBBF24]" />
+          <div className="hidden sm:flex flex-wrap items-center gap-3 font-semibold">
+            <a href="tel:+918799239064" className="flex items-center gap-1.5 text-[#BAE6FD] hover:text-white transition-colors whitespace-nowrap">
+              <Phone className="w-3.5 h-3.5 text-[#FBBF24] shrink-0" />
               <span>8799239064 / 7984864096</span>
             </a>
-            <span className="bg-[#2E7D32] text-white px-2.5 py-0.5 rounded-full text-xs font-bold shadow-sm">
+            <span className="bg-[#2E7D32] text-white px-2.5 py-0.5 rounded-full text-[11px] xl:text-xs font-bold shadow-sm whitespace-nowrap">
               Admissions Open 2026–27
             </span>
           </div>
@@ -68,40 +68,40 @@ export default function Navbar({ activeTab, setActiveTab, siteInfo }) {
       </div>
 
       {/* Main Navigation Row */}
-      <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div className="max-w-[1580px] mx-auto px-3 xl:px-3 2xl:px-5 py-2 flex flex-wrap items-center justify-between gap-x-2 2xl:gap-x-3 gap-y-2">
         {/* Left Brand Identity */}
         <button
           onClick={() => handleSelect('home')}
-          className="flex items-center gap-3 text-left group cursor-pointer shrink-0"
+          className="flex items-center gap-2.5 text-left group cursor-pointer min-w-0 flex-1 md:flex-initial"
         >
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border-2 border-[#0B4EA2]/25 shadow-sm bg-[#F4F9FE] p-1 group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 2xl:w-12 2xl:h-12 rounded-2xl overflow-hidden border-2 border-[#0B4EA2]/25 shadow-sm bg-[#F4F9FE] p-1 shrink-0 group-hover:scale-105 transition-transform">
             <img
               src="./images/ris-emblem.png"
               alt="Raghuvir International School Emblem"
               className="w-full h-full object-contain"
             />
           </div>
-          <div>
-            <div className="font-display text-lg sm:text-xl font-extrabold leading-tight tracking-tight">
+          <div className="min-w-0">
+            <div className="font-display text-base sm:text-lg xl:text-[15.5px] 2xl:text-lg font-extrabold leading-tight tracking-tight">
               <span className="text-[#0B4EA2]">Raghuvir</span>{' '}
               <span className="text-[#2E7D32]">International School</span>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#0B2E59] text-white">
+            <div className="flex flex-wrap items-center gap-1 mt-0.5">
+              <span className="text-[9.5px] 2xl:text-[10px] font-bold uppercase tracking-wider px-1.5 2xl:px-2 py-0.5 rounded-full bg-[#0B2E59] text-white whitespace-nowrap">
                 Nursery – 12th
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#2E7D32] text-white">
+              <span className="text-[9.5px] 2xl:text-[10px] font-bold uppercase tracking-wider px-1.5 2xl:px-2 py-0.5 rounded-full bg-[#2E7D32] text-white whitespace-nowrap">
                 Science &amp; Commerce
               </span>
-              <span className="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-[#0B4EA2]">
+              <span className="hidden min-[1600px]:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-[#0B4EA2] whitespace-nowrap">
                 Smart Learning
               </span>
             </div>
           </div>
         </button>
 
-        {/* Desktop Nav Tabs */}
-        <nav className="hidden xl:flex items-center gap-1.5">
+        {/* Desktop & Zoom-Adaptive Nav Tabs (visible md+, single row on xl+, clean wrapped row on md-lg) */}
+        <nav className="hidden md:flex flex-wrap items-center justify-start xl:justify-end gap-1 2xl:gap-1.5 w-full xl:w-auto pt-1.5 xl:pt-0 border-t xl:border-t-0 border-sky-100 min-w-0">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -110,25 +110,25 @@ export default function Navbar({ activeTab, setActiveTab, siteInfo }) {
               <button
                 key={item.id}
                 onClick={() => handleSelect(item.id)}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+                className={`flex items-center gap-1 2xl:gap-1.5 px-2.5 xl:px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-xl text-xs xl:text-[11.5px] 2xl:text-[13px] font-bold transition-all cursor-pointer border whitespace-nowrap ${
                   isSpecial
-                    ? `${item.activeStyle} ${isActive ? 'ring-2 ring-offset-2 ring-[#F59E0B] scale-[1.03]' : 'hover:opacity-95 hover:scale-[1.02]'}`
+                    ? `${item.activeStyle} ${isActive ? 'ring-2 ring-offset-1 ring-[#F59E0B]' : 'hover:opacity-95'}`
                     : isActive
                     ? `${item.activeStyle} shadow-sm`
                     : 'text-slate-700 border-transparent hover:bg-sky-50 hover:text-[#0B4EA2]'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" />
                 <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Mobile/Tablet Menu Toggle */}
+        {/* Mobile Menu Toggle (for narrow screens / very high 250%+ zoom) */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="xl:hidden p-2.5 rounded-xl bg-sky-50 text-[#0B2E59] border border-sky-200 cursor-pointer"
+          className="md:hidden p-2 rounded-xl bg-sky-50 text-[#0B2E59] border border-sky-200 cursor-pointer shrink-0"
           aria-label="Toggle navigation"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -137,7 +137,7 @@ export default function Navbar({ activeTab, setActiveTab, siteInfo }) {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="xl:hidden bg-white border-t border-sky-100 px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-2 shadow-lg">
+        <div className="md:hidden bg-white border-t border-sky-100 px-3 py-3 grid grid-cols-1 sm:grid-cols-2 gap-2 shadow-lg">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -145,7 +145,7 @@ export default function Navbar({ activeTab, setActiveTab, siteInfo }) {
               <button
                 key={item.id}
                 onClick={() => handleSelect(item.id)}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer ${
+                className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer min-w-0 ${
                   isActive || item.id === 'student' || item.id === 'admin'
                     ? item.activeStyle
                     : 'bg-slate-50 text-slate-700 border-slate-200'

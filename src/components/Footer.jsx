@@ -6,9 +6,9 @@ export default function Footer({ setActiveTab, siteInfo }) {
   const fbUrl = siteInfo?.facebookUrl || 'https://www.facebook.com/profile.php?id=61556843913795';
 
   return (
-    <footer className="bg-[#082447] text-white pt-12 pb-8 px-4 border-t-4 border-[#2E7D32] no-print">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
-        <div className="md:col-span-4 space-y-4">
+    <footer className="bg-[#082447] text-white pt-12 pb-8 px-4 sm:px-6 border-t-4 border-[#2E7D32] no-print">
+      <div className="max-w-[1400px] mx-auto grid md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
+        <div className="md:col-span-4 min-w-0 space-y-4">
           <div className="flex items-center gap-3">
             <img
               src="./images/ris-emblem.png"
@@ -42,7 +42,7 @@ export default function Footer({ setActiveTab, siteInfo }) {
           </div>
         </div>
 
-        <div className="md:col-span-3 space-y-2.5">
+        <div className="md:col-span-3 min-w-0 space-y-2.5">
           <h4 className="font-display text-lg font-bold text-[#BAE6FD]">Quick Links</h4>
           <ul className="space-y-1.5 text-sm font-semibold text-sky-100/85">
             {[
@@ -70,7 +70,7 @@ export default function Footer({ setActiveTab, siteInfo }) {
           </ul>
         </div>
 
-        <div className="md:col-span-5 space-y-3">
+        <div className="md:col-span-5 min-w-0 space-y-3">
           <h4 className="font-display text-lg font-bold text-[#BAE6FD]">Academic Wings &amp; Contact</h4>
           <div className="flex flex-wrap gap-1.5">
             {wings.map((w) => (
@@ -87,9 +87,9 @@ export default function Footer({ setActiveTab, siteInfo }) {
               <Phone className="w-3.5 h-3.5 text-[#86EFAC] shrink-0" />
               <span>+91 87992 39064 / +91 79848 64096</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <Mail className="w-3.5 h-3.5 text-[#86EFAC] shrink-0" />
-              <span>{siteInfo?.email || 'raghuvirinternationalschool@gmail.com'}</span>
+              <span className="break-all">{siteInfo?.email || 'raghuvirinternationalschool@gmail.com'}</span>
             </div>
             <div className="flex items-start gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#86EFAC] shrink-0 mt-0.5" />
@@ -99,7 +99,7 @@ export default function Footer({ setActiveTab, siteInfo }) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-200/75 font-semibold">
+      <div className="max-w-[1400px] mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-200/75 font-semibold text-center sm:text-left">
         <span>© {new Date().getFullYear()} Raghuvir International School. All Rights Reserved.</span>
         <span>English Medium • Nursery to 12th [ Science &amp; Commerce ] • GSEB Board</span>
       </div>

@@ -95,7 +95,7 @@ export default function ContactSection({ wings = [], classesList = [], preselect
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12 space-y-12">
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 space-y-12">
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="px-3.5 py-1 rounded-full bg-emerald-100 text-[#2E7D32] text-xs font-extrabold uppercase tracking-wider">
           Admissions Open 2026–27
@@ -110,7 +110,7 @@ export default function ContactSection({ wings = [], classesList = [], preselect
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Left Info Cards */}
-        <div className="lg:col-span-5 space-y-5">
+        <div className="lg:col-span-5 min-w-0 space-y-5">
           <div className="bg-gradient-to-br from-[#082447] via-[#0B2E59] to-[#0B4EA2] text-white rounded-3xl p-7 shadow-xl space-y-5">
             <h2 className="font-display text-2xl font-bold">Campus Office &amp; Helpline</h2>
             <div className="space-y-4 text-sm">
@@ -199,7 +199,7 @@ export default function ContactSection({ wings = [], classesList = [], preselect
         </div>
 
         {/* Right Form */}
-        <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 shadow-lg border border-slate-100">
+        <div className="lg:col-span-7 min-w-0 bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-100">
           <h2 className="font-display text-2xl font-bold text-[#082447] mb-6">Online Admission / Enquiry Form</h2>
 
           {status.success && (

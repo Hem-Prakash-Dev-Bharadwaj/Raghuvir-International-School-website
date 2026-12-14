@@ -143,7 +143,7 @@ export default function CertificatesCenter({ students = [], wings = [], classesL
 
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* LEFT FORM */}
-        <div className="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4 no-print">
+        <div className="lg:col-span-5 min-w-0 bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4 no-print">
           <h3 className="font-display text-lg font-bold text-[#082447] border-b border-slate-100 pb-2">
             Document Details
           </h3>
@@ -477,9 +477,9 @@ export default function CertificatesCenter({ students = [], wings = [], classesL
         </div>
 
         {/* RIGHT: LIVE A4 PRINTABLE PREVIEW */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 min-w-0">
           <div
-            className={`print-sheet bg-white rounded-3xl shadow-2xl p-8 sm:p-10 relative overflow-hidden min-h-[780px] flex flex-col justify-between ${
+            className={`print-sheet bg-white rounded-3xl shadow-2xl p-5 sm:p-10 relative overflow-hidden min-h-[780px] flex flex-col justify-between ${
               isFestive
                 ? 'border-[6px] border-double border-[#F59E0B] bg-gradient-to-br from-[#F4F9FE] via-white to-[#ECFDF5]'
                 : 'border-4 border-[#0B2E59]'
@@ -498,28 +498,28 @@ export default function CertificatesCenter({ students = [], wings = [], classesL
 
             {/* LETTERHEAD HEADER */}
             <div className="relative z-10">
-              <div className="flex items-center justify-between gap-4 pb-4 border-b-2 border-[#0B2E59]">
-                <div className="space-y-1">
+              <div className="flex flex-wrap sm:flex-nowrap print:flex-nowrap items-center justify-between gap-4 pb-4 border-b-2 border-[#0B2E59]">
+                <div className="space-y-1 min-w-0">
                   <img
                     src="./images/ris-logo.png"
                     alt="Raghuvir International School"
-                    className="h-11 sm:h-12 w-auto object-contain"
+                    className="h-auto max-h-11 sm:max-h-12 w-auto max-w-full object-contain"
                   />
                   <div className="text-[11px] font-bold text-[#2E7D32]">
                     GSEB Affiliated • English Medium • Nursery to 12th [ Science &amp; Commerce ]
                   </div>
                 </div>
-                <div className="text-right text-[10px] font-semibold text-slate-600 leading-relaxed shrink-0">
+                <div className="text-left sm:text-right print:text-right text-[10px] font-semibold text-slate-600 leading-relaxed min-w-0">
                   <div className="font-bold text-[#082447]">Nikol – Nava Naroda Campus</div>
                   <div>Nr. Panchvati Park, Gopal Chowk,</div>
                   <div>Thakkarbappa Road, Ahmedabad – 382350</div>
-                  <div className="whitespace-nowrap">Ph: +91 87992 39064 / +91 79848 64096</div>
-                  <div>raghuvirinternationalschool@gmail.com</div>
+                  <div className="sm:whitespace-nowrap">Ph: +91 87992 39064 / +91 79848 64096</div>
+                  <div className="break-all">raghuvirinternationalschool@gmail.com</div>
                 </div>
               </div>
 
               {/* Ref & Date Strip */}
-              <div className="flex items-center justify-between text-xs font-bold text-slate-600 py-2.5 border-b border-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 py-2.5 border-b border-slate-200">
                 <span>
                   Ref No: <strong className="text-[#0B2E59]">{form.refNo}</strong>
                 </span>
@@ -701,7 +701,7 @@ export default function CertificatesCenter({ students = [], wings = [], classesL
             </div>
 
             {/* Official Signature & Seal Footer */}
-            <div className="relative z-10 pt-6 mt-4 border-t border-slate-200 flex items-end justify-between gap-4">
+            <div className="relative z-10 pt-6 mt-4 border-t border-slate-200 flex flex-wrap sm:flex-nowrap print:flex-nowrap items-end justify-between gap-4">
               <div className="text-xs font-semibold text-slate-500">
                 <div>Place: Nikol, Ahmedabad</div>
                 <div>Issued on: {form.issueDate}</div>
@@ -711,19 +711,19 @@ export default function CertificatesCenter({ students = [], wings = [], classesL
                 <img
                   src="./images/school-seal.svg"
                   alt="Official School Seal"
-                  className="w-28 h-28 object-contain -rotate-6 opacity-90 shrink-0"
+                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain -rotate-6 opacity-90 shrink-0"
                 />
               ) : (
-                <div className="w-24 h-24 rounded-full border-2 border-dashed border-[#0B2E59]/40 flex flex-col items-center justify-center text-[9px] font-extrabold text-[#0B2E59]/60 text-center p-2">
+                <div className="w-24 h-24 rounded-full border-2 border-dashed border-[#0B2E59]/40 flex flex-col items-center justify-center text-[9px] font-extrabold text-[#0B2E59]/60 text-center p-2 shrink-0">
                   <span>OFFICIAL</span>
                   <span>SCHOOL</span>
                   <span>SEAL</span>
                 </div>
               )}
 
-              <div className="text-right">
+              <div className="text-right min-w-0">
                 <div className="h-12" />
-                <div className="w-52 border-b-2 border-slate-400 mb-1.5 ml-auto" />
+                <div className="w-52 max-w-full border-b-2 border-slate-400 mb-1.5 ml-auto" />
                 <div className="text-xs font-extrabold text-[#082447] leading-snug">
                   <div>{form.signatoryName}</div>
                   <div>{form.signatoryTitle}</div>

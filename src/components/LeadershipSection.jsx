@@ -39,7 +39,7 @@ function LeadershipCard({ person }) {
 
         <div className="flex flex-col items-center text-center">
           <div
-            className="w-60 h-44 rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-white mb-4 shrink-0"
+            className="w-60 max-w-full h-44 rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-white mb-4 shrink-0"
             style={{ boxShadow: `0 12px 28px -8px ${(person.accent_color || '#0B4EA2')}40` }}
           >
             {person.photo_url ? (
@@ -96,10 +96,10 @@ function LeadershipCard({ person }) {
             {person.email && (
               <a
                 href={`mailto:${person.email}`}
-                className="flex items-center gap-2 text-slate-600 hover:text-[#0B4EA2] transition-colors"
+                className="flex items-center gap-2 text-slate-600 hover:text-[#0B4EA2] transition-colors min-w-0"
               >
                 <Mail className="w-4 h-4 text-[#0B4EA2] shrink-0" />
-                <span>{person.email}</span>
+                <span className="break-all">{person.email}</span>
               </a>
             )}
           </div>
@@ -111,7 +111,7 @@ function LeadershipCard({ person }) {
 
 export default function LeadershipSection({ directors = [], academics = [] }) {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12 space-y-14">
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 space-y-14">
       {/* Executive Header Banner */}
       <div className="bg-gradient-to-r from-[#082447] via-[#0B2E59] to-[#2E7D32] rounded-3xl p-8 sm:p-10 text-white shadow-xl text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/15 text-[#BAE6FD] text-xs font-extrabold uppercase tracking-wider">
